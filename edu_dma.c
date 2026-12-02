@@ -803,9 +803,9 @@ static int edu_probe(struct pci_dev *pdev, const struct pci_device_id *id)
     }
 
     edu->coh_src = dma_alloc_coherent(&pdev->dev, EDU_WINDOW,
-                                      &edu->coh_src_dma, GFP_KERNEL);
+                                      &edu->coh_src_dma, GFP_DMA32);
     edu->coh_dst = dma_alloc_coherent(&pdev->dev, EDU_WINDOW,
-                                      &edu->coh_dst_dma, GFP_KERNEL);
+                                      &edu->coh_dst_dma, GFP_DMA32);
     if (!edu->coh_src || !edu->coh_dst) {
         ret = -ENOMEM;
         dev_err(&pdev->dev, "dma_alloc_coherent failed\n");

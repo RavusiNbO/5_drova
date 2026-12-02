@@ -1,0 +1,8 @@
+.e*
+..*
+*.ko
+*.mod*
+*.o*
+*.symvers
+*.order
+test
